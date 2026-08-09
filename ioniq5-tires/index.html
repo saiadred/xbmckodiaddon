@@ -1,0 +1,530 @@
+<title>Ioniq 5 SEL AWD — 235/55R19 Tire Comparison</title>
+<style>
+  :root{
+    --bg:#F2F4F3; --surface:#FFFFFF; --surface-2:#E8EDEC; --sunk:#DCE3E2;
+    --ink:#12191A; --ink-2:#33403F; --muted:#5B6869; --line:#D0D9D8; --line-2:#BCC7C6;
+    --accent:#05666E; --accent-ink:#FFFFFF; --accent-wash:#DCEDED;
+    --good:#2C6E49; --warn:#8F5D0E; --crit:#9B372D;
+    --good-wash:#DFEDE4; --warn-wash:#F4E9D5; --crit-wash:#F5E1DE;
+    --bar:#7FB3B5; --bar-2:#C9D6D5;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --shadow:0 1px 2px rgba(12,25,26,.05),0 8px 20px -12px rgba(12,25,26,.18);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0D1112; --surface:#161B1C; --surface-2:#1D2425; --sunk:#232B2C;
+      --ink:#E7EDEC; --ink-2:#C2CDCC; --muted:#8E9D9E; --line:#293233; --line-2:#384344;
+      --accent:#54C3C8; --accent-ink:#08201F; --accent-wash:#14302F;
+      --good:#6FC08C; --warn:#D9A945; --crit:#E08076;
+      --good-wash:#162C20; --warn-wash:#2E2515; --crit-wash:#33201D;
+      --bar:#2E7276; --bar-2:#26302F;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px -12px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0D1112; --surface:#161B1C; --surface-2:#1D2425; --sunk:#232B2C;
+    --ink:#E7EDEC; --ink-2:#C2CDCC; --muted:#8E9D9E; --line:#293233; --line-2:#384344;
+    --accent:#54C3C8; --accent-ink:#08201F; --accent-wash:#14302F;
+    --good:#6FC08C; --warn:#D9A945; --crit:#E08076;
+    --good-wash:#162C20; --warn-wash:#2E2515; --crit-wash:#33201D;
+    --bar:#2E7276; --bar-2:#26302F;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px -12px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1140px; margin:0 auto; padding:0 24px 96px;}
+  .prose{max-width:68ch;}
+
+  /* ---- type scale ---- */
+  h1,h2,h3{text-wrap:balance; margin:0; line-height:1.15; letter-spacing:-.02em;}
+  h1{font-size:clamp(2rem,4.4vw,3.1rem); font-weight:800;}
+  h2{font-size:clamp(1.4rem,2.6vw,1.9rem); font-weight:750; letter-spacing:-.018em;}
+  h3{font-size:1.06rem; font-weight:700; letter-spacing:-.01em;}
+  p{margin:0;}
+  a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px;}
+
+  .eyebrow{
+    font-family:var(--mono); font-size:.685rem; font-weight:600;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+  }
+  .num{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+
+  /* ---- header ---- */
+  header.top{padding:64px 0 40px; border-bottom:1px solid var(--line);}
+  .stamp{
+    display:inline-flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:.94rem; font-weight:600; letter-spacing:.06em;
+    padding:9px 16px; border:1.5px solid var(--line-2); border-radius:2px;
+    background:var(--surface); color:var(--ink-2); margin-bottom:26px;
+  }
+  .stamp b{color:var(--accent); letter-spacing:.09em; font-weight:700;}
+  .stamp span{color:var(--muted); font-weight:500; font-size:.82rem;}
+  .lede{margin-top:20px; font-size:1.12rem; color:var(--ink-2); max-width:64ch;}
+  .asof{
+    margin-top:24px; font-family:var(--mono); font-size:.75rem; letter-spacing:.05em;
+    color:var(--muted); text-transform:uppercase;
+  }
+
+  section{padding-top:56px;}
+  .sechead{display:flex; flex-direction:column; gap:8px; margin-bottom:24px;}
+  .sechead p{color:var(--muted); max-width:66ch; font-size:.96rem;}
+
+  /* ---- pick cards ---- */
+  .picks{display:grid; grid-template-columns:repeat(auto-fit,minmax(232px,1fr)); gap:16px;}
+  .pick{
+    background:var(--surface); border:1px solid var(--line); border-radius:4px;
+    padding:20px; display:flex; flex-direction:column; gap:9px; box-shadow:var(--shadow);
+  }
+  .pick .role{
+    font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); font-weight:700;
+  }
+  .pick .name{font-weight:700; font-size:1.02rem; line-height:1.3; letter-spacing:-.01em;}
+  .pick .why{font-size:.88rem; color:var(--muted); line-height:1.5;}
+  .pick .fig{
+    margin-top:auto; padding-top:12px; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:.82rem; font-variant-numeric:tabular-nums; color:var(--ink-2);
+  }
+  .pick .fig b{color:var(--ink); font-size:1.02rem;}
+
+  /* ---- callout ---- */
+  .callout{
+    background:var(--accent-wash); border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+    border-radius:4px; padding:22px 24px; display:flex; flex-direction:column; gap:10px;
+  }
+  .callout .k{font-size:.95rem; color:var(--ink-2);}
+  .callout strong{color:var(--ink);}
+
+  /* ---- fact grid ---- */
+  .facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .fact{background:var(--surface); padding:16px 18px; display:flex; flex-direction:column; gap:5px;}
+  .fact dt{font-family:var(--mono); font-size:.65rem; letter-spacing:.13em; text-transform:uppercase; color:var(--muted);}
+  .fact dd{margin:0; font-size:.95rem; font-weight:600; color:var(--ink);}
+  .fact dd small{display:block; font-weight:400; font-size:.82rem; color:var(--muted); margin-top:3px; line-height:1.45;}
+
+  /* ---- tables ---- */
+  .scroll{overflow-x:auto; border:1px solid var(--line); border-radius:4px; background:var(--surface);}
+  table{border-collapse:collapse; width:100%; min-width:760px; font-size:.875rem;}
+  thead th{
+    position:sticky; top:0; background:var(--surface-2); color:var(--ink-2);
+    font-family:var(--mono); font-size:.63rem; letter-spacing:.11em; text-transform:uppercase;
+    font-weight:700; text-align:left; padding:11px 12px; border-bottom:1.5px solid var(--line-2);
+    white-space:nowrap;
+  }
+  tbody td{padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:0;}
+  tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 42%,transparent);}
+  td.n{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  td.name{font-weight:600; min-width:210px;}
+  td.name em{display:block; font-style:normal; font-weight:400; font-size:.78rem; color:var(--muted); margin-top:2px;}
+  .oe{
+    font-family:var(--mono); font-size:.58rem; letter-spacing:.1em; font-weight:700;
+    color:var(--accent-ink); background:var(--accent); padding:2px 5px; border-radius:2px;
+    vertical-align:middle; margin-left:6px;
+  }
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:.62rem; letter-spacing:.07em;
+    font-weight:700; text-transform:uppercase; padding:3px 7px; border-radius:2px; white-space:nowrap;
+  }
+  .c-good{background:var(--good-wash); color:var(--good);}
+  .c-warn{background:var(--warn-wash); color:var(--warn);}
+  .c-crit{background:var(--crit-wash); color:var(--crit);}
+  .c-flat{background:var(--sunk); color:var(--muted);}
+
+  /* inline bar */
+  .barcell{min-width:150px;}
+  .bar{display:flex; align-items:center; gap:9px;}
+  .bar .track{flex:1; height:7px; background:var(--bar-2); border-radius:1px; overflow:hidden; min-width:56px;}
+  .bar .fill{height:100%; background:var(--bar); display:block;}
+  .bar .val{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:.82rem; font-weight:600;}
+
+  /* ---- rank columns ---- */
+  .ranks{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+  .rank{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:20px; box-shadow:var(--shadow);}
+  .rank h3{margin-bottom:4px;}
+  .rank .sub{font-size:.83rem; color:var(--muted); margin-bottom:14px; line-height:1.45;}
+  .rank ol{margin:0; padding:0; list-style:none; display:flex; flex-direction:column;}
+  .rank li{
+    display:flex; align-items:baseline; gap:10px; padding:8px 0; border-top:1px solid var(--line);
+    font-size:.875rem;
+  }
+  .rank li:first-child{border-top:0;}
+  .rank li .pos{font-family:var(--mono); font-size:.72rem; color:var(--muted); width:1.4em; flex:none; font-weight:600;}
+  .rank li .t{flex:1; line-height:1.35;}
+  .rank li .v{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:.8rem; color:var(--ink-2); font-weight:600; white-space:nowrap;}
+
+  /* ---- rebates ---- */
+  .rebates{display:flex; flex-direction:column; gap:10px;}
+  .reb{
+    background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:3px; padding:15px 18px;
+    display:grid; grid-template-columns:auto 1fr auto; gap:6px 18px; align-items:baseline;
+  }
+  .reb.dead{border-left-color:var(--line-2); opacity:.72;}
+  .reb .amt{font-family:var(--mono); font-size:1.16rem; font-weight:700; color:var(--accent); white-space:nowrap;}
+  .reb.dead .amt{color:var(--muted);}
+  .reb .brand{font-weight:700; font-size:.97rem;}
+  .reb .terms{grid-column:2/-1; font-size:.85rem; color:var(--muted); line-height:1.5;}
+  .reb .when{font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; color:var(--muted); white-space:nowrap;}
+
+  /* ---- method ---- */
+  .method{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:24px;}
+  .method ul{margin:0; padding-left:1.15em; display:flex; flex-direction:column; gap:9px; font-size:.92rem; color:var(--ink-2);}
+  .method code{
+    font-family:var(--mono); font-size:.87em; background:var(--sunk); padding:1px 5px; border-radius:2px; color:var(--ink);
+  }
+  .formula{
+    font-family:var(--mono); font-size:.88rem; background:var(--sunk); border-radius:3px;
+    padding:14px 16px; margin:16px 0 4px; color:var(--ink); overflow-x:auto; line-height:1.7;
+  }
+
+  details{border:1px solid var(--line); border-radius:4px; background:var(--surface); padding:0;}
+  summary{padding:14px 18px; cursor:pointer; font-weight:650; font-size:.94rem; list-style:none;}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+"; font-family:var(--mono); color:var(--accent); margin-right:10px; font-weight:700;}
+  details[open] summary::before{content:"–";}
+  details .body{padding:0 18px 18px; font-size:.9rem; color:var(--ink-2);}
+  details .body ul{margin:0; padding-left:1.15em; display:flex; flex-direction:column; gap:7px;}
+
+  footer{margin-top:64px; padding-top:28px; border-top:1px solid var(--line); font-size:.83rem; color:var(--muted);}
+  footer a{color:var(--muted);}
+  .srcs{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px;}
+
+  .stack{display:flex; flex-direction:column; gap:20px;}
+  .note{font-size:.82rem; color:var(--muted); margin-top:10px; line-height:1.55;}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="stamp">
+    <b>235/55R19</b> <span>101H&nbsp;SL minimum · XL 105 permitted</span>
+  </div>
+  <h1>Replacement tires for a 2022&nbsp;Ioniq&nbsp;5 SEL&nbsp;AWD</h1>
+  <p class="lede">Nineteen realistic options in the factory size, priced as sets of four, with every rebate that is actually live this month — then ranked on tread life, grip, and efficiency, and reduced to a single cost-per-mile figure that counts both rubber and electricity.</p>
+  <p class="asof">Prices &amp; rebates as of 9 August 2026 · United States</p>
+</header>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">Short answer</span>
+    <h2>Four picks, depending on what you're optimizing</h2>
+  </div>
+  <div class="picks">
+    <div class="pick">
+      <span class="role">Best balance</span>
+      <span class="name">Continental CrossContact LX25</span>
+      <span class="why">65–70k warranty, 12/32" tread, genuinely quiet, and the only premium tire here with a $110 rebate live right now. Lowest cost-per-mile of any name-brand option.</span>
+      <span class="fig"><b>$950</b> installed, after rebate<br>8.41¢/mi</span>
+    </div>
+    <div class="pick">
+      <span class="role">Longest wearing</span>
+      <span class="name">Pirelli Scorpion AS Plus 3</span>
+      <span class="why">70,000-mile warranty and a UTQG 800 treadwear grade — the highest in the size. No rebate at the moment, and it still lands near the top on cost.</span>
+      <span class="fig"><b>$1,117</b> installed<br>8.59¢/mi</span>
+    </div>
+    <div class="pick">
+      <span class="role">Most efficient</span>
+      <span class="name">Michelin Primacy A/S <em style="font-style:normal;color:var(--muted)">(the OE tire)</em></span>
+      <span class="why">Nothing beats the factory fitment for range — the Ioniq 5's OE tire has the lowest rolling resistance of any MY2022 EV that Oak Ridge measured. It just doesn't wear as long.</span>
+      <span class="fig"><b>$1,110</b> installed, after rebate<br>8.96¢/mi</span>
+    </div>
+    <div class="pick">
+      <span class="role">Best foul weather</span>
+      <span class="name">Continental SecureContact AW</span>
+      <span class="why">3PMSF-rated, low-rolling-resistance EcoPlus compound, 60k warranty, and the $110 Continental rebate applies. One set, all year, in real winters.</span>
+      <span class="fig"><b>$1,062</b> installed, after rebate<br>8.88¢/mi</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="callout">
+    <span class="eyebrow" style="color:var(--accent)">The finding that matters</span>
+    <p class="k"><strong>Chasing rolling resistance is the wrong lever.</strong> Across all nineteen tires, the spread in electricity cost is <strong>0.56¢ per mile</strong>. The spread in tire cost is <strong>2.36¢ per mile</strong> — more than four times larger. Over 25,000 miles, the best and worst tire on efficiency alone differ by about <strong>$140 of electricity</strong>, while purchase price and tread life swing the same distance by <strong>$560</strong>. Buy for tread life and price; treat efficiency as the tiebreaker.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">Fitment</span>
+    <h2>What your car actually needs</h2>
+    <p>The SEL AWD runs the 19-inch wheel — every 2022 trim does except the Limited AWD, which gets 255/45R20.</p>
+  </div>
+  <dl class="facts">
+    <div class="fact"><dt>Size</dt><dd>235/55R19<small>19×7.5" wheel, +49.5mm offset, 5×114.3, 67.1mm bore</small></dd></div>
+    <div class="fact"><dt>Load / speed</dt><dd>101H minimum<small>OE is standard load. XL (105) is fine and adds margin, at some ride firmness.</small></dd></div>
+    <div class="fact"><dt>Factory tire</dt><dd>Michelin Primacy A/S<small>101H SL, GOE-marked, acoustic foam liner, 540 A A, 8.5/32"</small></dd></div>
+    <div class="fact"><dt>AWD constraint</dt><dd>2/32" max spread<small>Front-to-rear tread difference. In practice: replace all four. New tires go on the rear.</small></dd></div>
+    <div class="fact"><dt>No spare</dt><dd>Tire Mobility Kit only<small>Sealant on a foam-lined tire usually means replacing it, not patching it.</small></dd></div>
+    <div class="fact"><dt>TPMS</dt><dd>Sensors stay in the wheel<small>433 MHz direct sensors. Don't pay for new ones on a routine swap.</small></dd></div>
+  </dl>
+  <p class="note"><strong>Known issue with the OE tire:</strong> the acoustic foam band on the Michelin Primacy A/S has a documented pattern of debonding from the inner liner on Ioniq 5s, typically at 20,000–30,000 miles. It shows up as a highway vibration that balancing will not fix. If that's why you're shopping, have the old tire dismounted and inspected before you blame the wheels.</p>
+</section>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">Money on the table</span>
+    <h2>Rebates live right now</h2>
+    <p>Manufacturer rebates in this category are prepaid cards, not cash off the invoice, and nearly all of them run in windows. Three of the big ones close on 31 August.</p>
+  </div>
+  <div class="rebates">
+    <div class="reb">
+      <span class="amt">$110</span><span class="brand">Continental</span><span class="when">Thru 31 Aug 2026</span>
+      <span class="terms">Set of four qualifying Continental tires, prepaid Mastercard. Add $90 (to $200 total) if you pay with a Continental / General / Tire Rack Continental credit card. Claim by 30 Sept. Covers SecureContact AW, CrossContact LX25, ExtremeContact DWS06+.</span>
+    </div>
+    <div class="reb">
+      <span class="amt">$80</span><span class="brand">Goodyear</span><span class="when">Thru 31 Aug 2026</span>
+      <span class="terms">Assurance WeatherReady 2, Assurance ComfortDrive, Assurance MaxLife 2, Eagle F1 All Season and Eagle Touring. $100 if purchased on the Goodyear Credit Card. <strong>ElectricDrive 2 is not on the eligible list</strong> — some retailers run their own $80-per-set discount on it instead.</span>
+    </div>
+    <div class="reb">
+      <span class="amt">$80</span><span class="brand">Hankook</span><span class="when">1 Aug – 30 Sept 2026</span>
+      <span class="terms">"Full Swing" rebate. Covers all Dynapro lines, Kinergy PT and XP, and Weatherflex. <strong>The iON evo AS SUV is excluded</strong> — the $120 iON rebate at Discount Tire ended 7 July. Submit by 30 Oct.</span>
+    </div>
+    <div class="reb">
+      <span class="amt">$100</span><span class="brand">Vredestein</span><span class="when">Thru 31 Aug 2026</span>
+      <span class="terms">Tiered by line: Pinza HT/AT and Hypertrac at $120, Quatrac Pro+ and Hitrac at $100, Quatrac at $80. Runs through authorized dealers including Honda/Acura service departments.</span>
+    </div>
+    <div class="reb">
+      <span class="amt">$70</span><span class="brand">Michelin</span><span class="when">Thru 31 Dec 2026</span>
+      <span class="terms">Michelin's seasonal promotions are between windows — the Spring $80 offer closed 31 May. The year-round Hagerty Drivers Club promotion is the live path: <strong>$70 on any Michelin line</strong> for non-members, <strong>$100</strong> with a valid membership number. All lines qualify, OE tires do not.</span>
+    </div>
+    <div class="reb">
+      <span class="amt">$80</span><span class="brand">Bridgestone</span><span class="when">Thru 31 Aug 2026</span>
+      <span class="terms">Alenza, Dueler, Ecopia, Potenza, Turanza, WeatherPeak, UltraWeather. Add $100 with a CFNA card. Listed for completeness — Bridgestone's strongest 235/55R19 options are thin against the field here.</span>
+    </div>
+    <div class="reb dead">
+      <span class="amt">—</span><span class="brand">Pirelli, Toyo, Kumho, Nokian</span><span class="when">Between windows</span>
+      <span class="terms">All four ran offers earlier in 2026 that have closed: Pirelli's $100 (June), Toyo's $100 (April), Kumho's $80 (Feb–Mar). Nothing national is running in August. Pirelli and Toyo have historically opened new windows in the fall — worth a two-week wait if you're not urgent.</span>
+    </div>
+    <div class="reb">
+      <span class="amt">$50</span><span class="brand">Discount Tire</span><span class="when">Thru 31 Aug 2026</span>
+      <span class="terms">Retailer instant savings on online orders, any brand, or promotional financing instead. Stacks with manufacturer rebates in most cases since it's a retailer discount, but confirm — several manufacturers void their rebate if the set was discounted more than 25%.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">The catalog</span>
+    <h2>Every option worth fitting</h2>
+    <p>There are roughly 250–300 SKUs listed in 235/55R19 across the major retailers. Most are budget UHP summer or no-name touring tires with load ratings and wet performance that have no business under a 4,600-pound AWD EV. These nineteen are the ones that do: load index 101 or higher, a real treadwear warranty, and a brand with published specs.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Tire</th><th>Load/Speed</th><th>UTQG</th><th>Warranty</th><th>Tread</th><th>Weight</th><th>3PMSF</th><th>Set of 4</th><th>Rebate</th><th>Net installed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="name">Michelin Primacy A/S<span class="oe">OE</span><em>Standard touring A/S · acoustic foam</em></td><td class="n">101H SL</td><td class="n">540 A A</td><td class="n">55,000</td><td class="n">8.5/32"</td><td class="n">28 lb</td><td><span class="chip c-flat">M+S</span></td><td class="n">$1,040</td><td class="n">$70</td><td class="n">$1,110</td></tr>
+        <tr><td class="name">Michelin CrossClimate2<em>Grand touring A/S</em></td><td class="n">105V XL</td><td class="n">640 B A</td><td class="n">60,000</td><td class="n">10/32"</td><td class="n">30.6 lb</td><td><span class="chip c-good">Yes</span></td><td class="n">$1,160</td><td class="n">$70</td><td class="n">$1,230</td></tr>
+        <tr><td class="name">Continental SecureContact AW<em>All-weather touring · EcoPlus</em></td><td class="n">105V XL</td><td class="n">—</td><td class="n">60,000</td><td class="n">11/32"</td><td class="n">31.9 lb</td><td><span class="chip c-good">Yes</span></td><td class="n">$1,032</td><td class="n">$110</td><td class="n">$1,062</td></tr>
+        <tr><td class="name">Continental CrossContact LX25<em>Truck/SUV touring A/S</em></td><td class="n">101H / 105V</td><td class="n">740 A A</td><td class="n">65–70,000</td><td class="n">10–12/32"</td><td class="n">30–31 lb</td><td><span class="chip c-flat">M+S</span></td><td class="n">$920</td><td class="n">$110</td><td class="n">$950</td></tr>
+        <tr><td class="name">Continental ExtremeContact DWS06+<em>UHP all-season</em></td><td class="n">105W XL</td><td class="n">560 AA A</td><td class="n">50,000</td><td class="n">10/32"</td><td class="n">—</td><td><span class="chip c-flat">M+S</span></td><td class="n">$1,020</td><td class="n">$110</td><td class="n">$1,050</td></tr>
+        <tr><td class="name">Goodyear Assurance WeatherReady 2<em>Grand touring A/S</em></td><td class="n">105V XL</td><td class="n">700 A A</td><td class="n">60,000</td><td class="n">11/32"</td><td class="n">34 lb</td><td><span class="chip c-good">Yes</span></td><td class="n">$1,124</td><td class="n">$80</td><td class="n">$1,184</td></tr>
+        <tr><td class="name">Goodyear ElectricDrive 2<em>EV-specific grand touring</em></td><td class="n">105V XL</td><td class="n">700 A A</td><td class="n">45,000</td><td class="n">10/32"</td><td class="n">33 lb</td><td><span class="chip c-flat">M+S</span></td><td class="n">$1,152</td><td class="n">$80*</td><td class="n">$1,212</td></tr>
+        <tr><td class="name">Hankook iON evo AS SUV<em>EV-specific · acoustic foam</em></td><td class="n">105V XL</td><td class="n">600 A A</td><td class="n">50,000</td><td class="n">10/32"</td><td class="n">31 lb</td><td><span class="chip c-flat">M+S</span></td><td class="n">$980</td><td class="n">—</td><td class="n">$1,120</td></tr>
+        <tr><td class="name">Hankook Weatherflex GT<em>All-weather</em></td><td class="n">XL</td><td class="n">640 A A</td><td class="n">70,000</td><td class="n">10.5/32"</td><td class="n">—</td><td><span class="chip c-good">Yes</span></td><td class="n">$952</td><td class="n">$80</td><td class="n">$1,012</td></tr>
+        <tr><td class="name">Hankook Dynapro HP2 (RA33)<em>SUV touring A/S</em></td><td class="n">101V</td><td class="n">—</td><td class="n">65,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-flat">M+S</span></td><td class="n">$1,028</td><td class="n">$80</td><td class="n">$1,088</td></tr>
+        <tr><td class="name">Pirelli Scorpion AS Plus 3<em>SUV touring A/S</em></td><td class="n">105V XL</td><td class="n">800 A A</td><td class="n">70,000</td><td class="n">11/32"</td><td class="n">32 lb</td><td><span class="chip c-flat">M+S</span></td><td class="n">$977</td><td class="n">—</td><td class="n">$1,117</td></tr>
+        <tr><td class="name">Kumho Crugen HP71 / HP71 EV<em>Touring A/S · OE on 2025+ SE/SEL</em></td><td class="n">101H SL</td><td class="n">640 A A</td><td class="n">65,000</td><td class="n">11/32"</td><td class="n">32.8 lb</td><td><span class="chip c-flat">M+S</span></td><td class="n">$1,037</td><td class="n">—</td><td class="n">$1,177</td></tr>
+        <tr><td class="name">Kumho Crugen Premium KL33<em>SUV touring A/S</em></td><td class="n">101H</td><td class="n">—</td><td class="n">60,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-flat">M+S</span></td><td class="n">$955</td><td class="n">—</td><td class="n">$1,095</td></tr>
+        <tr><td class="name">Toyo Open Country Q/T<em>SUV touring A/S</em></td><td class="n">105V XL</td><td class="n">—</td><td class="n">65,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-flat">M+S</span></td><td class="n">$1,061</td><td class="n">—</td><td class="n">$1,201</td></tr>
+        <tr><td class="name">Vredestein Quatrac Pro+<em>UHP all-weather</em></td><td class="n">XL</td><td class="n">400 A A</td><td class="n">55,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-good">Yes</span></td><td class="n">$1,023</td><td class="n">$100</td><td class="n">$1,063</td></tr>
+        <tr><td class="name">General AltiMAX 365AW<em>All-weather grand touring</em></td><td class="n">XL</td><td class="n">—</td><td class="n">60,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-good">Yes</span></td><td class="n">$899</td><td class="n">—</td><td class="n">$1,039</td></tr>
+        <tr><td class="name">Sailun Atrezzo 4S<em>All-weather · value tier</em></td><td class="n">105V XL</td><td class="n">—</td><td class="n">60,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-good">Yes</span></td><td class="n">$764</td><td class="n">—</td><td class="n">$904</td></tr>
+        <tr><td class="name">Milestar MS932 Sport<em>Touring A/S · value tier</em></td><td class="n">105V XL</td><td class="n">—</td><td class="n">60,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-flat">M+S</span></td><td class="n">$608</td><td class="n">—</td><td class="n">$748</td></tr>
+        <tr><td class="name">Milestar Tru-Trac SU<em>SUV A/S · value tier</em></td><td class="n">105V XL</td><td class="n">—</td><td class="n">65,000</td><td class="n">—</td><td class="n">—</td><td><span class="chip c-flat">M+S</span></td><td class="n">$460</td><td class="n">—</td><td class="n">$600</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Net installed = set of four, minus rebate, plus $140 for mounting, balancing, valve service and disposal. Sales tax excluded. *The ElectricDrive 2's $80 is a retailer set discount, not the Goodyear manufacturer rebate — it is not on that eligible list. Dashes in spec columns mean the manufacturer doesn't publish that figure for this size, not that the tire lacks the property. Two more Continentals sell in this size at attractive prices — CrossContact RX at $180/tire and CrossContact LX Sport from $231/tire — but neither carries a mileage warranty, so they can't be placed on the cost-per-mile scale below.</p>
+</section>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">Rankings</span>
+    <h2>Sorted three ways</h2>
+    <p>Tread life is measured; grip and efficiency are graded, because no manufacturer publishes a rolling-resistance coefficient for a US replacement tire and UTQG traction grades compress almost every tire here into a single "A".</p>
+  </div>
+  <div class="ranks">
+
+    <div class="rank">
+      <h3>Tread life</h3>
+      <p class="sub">Manufacturer mileage warranty. UTQG treadwear in parentheses where published — it compares tires within a brand, not across brands.</p>
+      <ol>
+        <li><span class="pos">1</span><span class="t">Pirelli Scorpion AS Plus 3 <span style="color:var(--muted)">(800)</span></span><span class="v">70k</span></li>
+        <li><span class="pos">2</span><span class="t">Hankook Weatherflex GT <span style="color:var(--muted)">(640)</span></span><span class="v">70k</span></li>
+        <li><span class="pos">3</span><span class="t">Continental CrossContact LX25 <span style="color:var(--muted)">(740)</span></span><span class="v">65–70k</span></li>
+        <li><span class="pos">4</span><span class="t">Kumho Crugen HP71 <span style="color:var(--muted)">(640)</span></span><span class="v">65k</span></li>
+        <li><span class="pos">5</span><span class="t">Toyo Open Country Q/T</span><span class="v">65k</span></li>
+        <li><span class="pos">6</span><span class="t">Hankook Dynapro HP2</span><span class="v">65k</span></li>
+        <li><span class="pos">7</span><span class="t">Milestar Tru-Trac SU</span><span class="v">65k</span></li>
+        <li><span class="pos">8</span><span class="t">Michelin CrossClimate2 <span style="color:var(--muted)">(640)</span></span><span class="v">60k</span></li>
+        <li><span class="pos">9</span><span class="t">Continental SecureContact AW</span><span class="v">60k</span></li>
+        <li><span class="pos">10</span><span class="t">Goodyear Assurance WeatherReady 2 <span style="color:var(--muted)">(700)</span></span><span class="v">60k</span></li>
+        <li><span class="pos">·</span><span class="t" style="color:var(--muted)">Michelin Primacy A/S (OE) <span>(540)</span></span><span class="v">55k</span></li>
+        <li><span class="pos">·</span><span class="t" style="color:var(--muted)">Hankook iON evo AS SUV <span>(600)</span></span><span class="v">50k</span></li>
+        <li><span class="pos">·</span><span class="t" style="color:var(--muted)">Goodyear ElectricDrive 2 <span>(700)</span></span><span class="v">45k</span></li>
+      </ol>
+      <p class="note">Expect roughly 75% of the warranted mileage. EVs wear tires about 20% faster than comparable combustion cars, and the AWD Ioniq 5 is at the heavy end of that.</p>
+    </div>
+
+    <div class="rank">
+      <h3>Grip</h3>
+      <p class="sub">Graded on wet braking and handling first, then cold and snow capability. Drawn from independent EV tire tests and 3PMSF certification.</p>
+      <ol>
+        <li><span class="pos">A</span><span class="t">Continental ExtremeContact DWS06+</span><span class="v">dry/wet</span></li>
+        <li><span class="pos">A</span><span class="t">Hankook iON evo AS SUV</span><span class="v">wet</span></li>
+        <li><span class="pos">A</span><span class="t">Continental SecureContact AW</span><span class="v">all-weather</span></li>
+        <li><span class="pos">A</span><span class="t">Michelin CrossClimate2</span><span class="v">snow/ice</span></li>
+        <li><span class="pos">B</span><span class="t">Goodyear Assurance WeatherReady 2</span><span class="v">all-weather</span></li>
+        <li><span class="pos">B</span><span class="t">Pirelli Scorpion AS Plus 3</span><span class="v">dry/wet</span></li>
+        <li><span class="pos">B</span><span class="t">Vredestein Quatrac Pro+</span><span class="v">wet</span></li>
+        <li><span class="pos">B</span><span class="t">Hankook Weatherflex GT</span><span class="v">all-weather</span></li>
+        <li><span class="pos">B</span><span class="t">General AltiMAX 365AW</span><span class="v">all-weather</span></li>
+        <li><span class="pos">C</span><span class="t">Continental CrossContact LX25</span><span class="v">touring</span></li>
+        <li><span class="pos">C</span><span class="t">Michelin Primacy A/S (OE)</span><span class="v">touring</span></li>
+        <li><span class="pos">C</span><span class="t">Goodyear ElectricDrive 2</span><span class="v">touring</span></li>
+        <li><span class="pos">D</span><span class="t" style="color:var(--muted)">Milestar / Sailun value tier</span><span class="v">adequate</span></li>
+      </ol>
+      <p class="note">The Hankook iON evo won AutoBild's 2025 EV tire test outright on wet performance. The CrossClimate2 sets the snow benchmark but grades UTQG traction "B" — that grade measures straight-line wet <em>skid</em> on a specific surface, and it undersells the tire badly.</p>
+    </div>
+
+    <div class="rank">
+      <h3>Efficiency</h3>
+      <p class="sub">Estimated energy penalty against the OE Primacy A/S. Anchored to Michelin's own published figure and to measured rolling-resistance data from European EV tests.</p>
+      <ol>
+        <li><span class="pos">1</span><span class="t">Michelin Primacy A/S (OE)</span><span class="v">baseline</span></li>
+        <li><span class="pos">2</span><span class="t">Kumho Crugen HP71 EV</span><span class="v">+0.5%</span></li>
+        <li><span class="pos">3</span><span class="t">Hankook iON evo AS SUV</span><span class="v">+1%</span></li>
+        <li><span class="pos">4</span><span class="t">Goodyear ElectricDrive 2</span><span class="v">+1%</span></li>
+        <li><span class="pos">5</span><span class="t">Pirelli Scorpion AS Plus 3</span><span class="v">+3%</span></li>
+        <li><span class="pos">6</span><span class="t">Continental CrossContact LX25</span><span class="v">+3%</span></li>
+        <li><span class="pos">7</span><span class="t">Kumho Crugen Premium KL33</span><span class="v">+3%</span></li>
+        <li><span class="pos">8</span><span class="t">Hankook Dynapro HP2</span><span class="v">+3%</span></li>
+        <li><span class="pos">9</span><span class="t">Toyo Open Country Q/T</span><span class="v">+3%</span></li>
+        <li><span class="pos">10</span><span class="t">Continental SecureContact AW</span><span class="v">+4%</span></li>
+        <li><span class="pos">·</span><span class="t" style="color:var(--muted)">Michelin CrossClimate2</span><span class="v">+6%</span></li>
+        <li><span class="pos">·</span><span class="t" style="color:var(--muted)">Goodyear WeatherReady 2 · Quatrac Pro+</span><span class="v">+6%</span></li>
+        <li><span class="pos">·</span><span class="t" style="color:var(--muted)">Continental ExtremeContact DWS06+</span><span class="v">+9%</span></li>
+      </ol>
+      <p class="note">Michelin publishes that switching an EV from an OE Primacy fitment to CrossClimate2 costs 5–7% of range. Oak Ridge National Laboratory found the Ioniq 5 had the <em>lowest</em> rolling-resistance coefficient of any MY2022 battery EV it studied — which means almost any replacement tire you fit will be worse than what came off. Budget for it rather than being surprised by it.</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">Bottom line</span>
+    <h2>Cost per mile</h2>
+    <p>Rubber plus electricity, on one scale. Sorted cheapest first.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Tire</th><th>Net installed</th><th>Realistic life</th><th>Tire ¢/mi</th><th>Energy ¢/mi</th><th>Total ¢/mi</th><th>Per 25,000 mi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="name">Milestar Tru-Trac SU</td><td class="n">$600</td><td class="n">48,750</td><td class="n">1.23</td><td class="n">6.46</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:77.5%"></span></span><span class="val">7.69</span></span></td><td class="n">$1,922</td></tr>
+        <tr><td class="name">Milestar MS932 Sport</td><td class="n">$748</td><td class="n">45,000</td><td class="n">1.66</td><td class="n">6.46</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:81.9%"></span></span><span class="val">8.12</span></span></td><td class="n">$2,030</td></tr>
+        <tr><td class="name">Continental CrossContact LX25</td><td class="n">$950</td><td class="n">48,750</td><td class="n">1.95</td><td class="n">6.46</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:84.8%"></span></span><span class="val">8.41</span></span></td><td class="n">$2,102</td></tr>
+        <tr><td class="name">Hankook Weatherflex GT</td><td class="n">$1,012</td><td class="n">52,500</td><td class="n">1.93</td><td class="n">6.65</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:86.4%"></span></span><span class="val">8.57</span></span></td><td class="n">$2,143</td></tr>
+        <tr><td class="name">Pirelli Scorpion AS Plus 3</td><td class="n">$1,117</td><td class="n">52,500</td><td class="n">2.13</td><td class="n">6.46</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:86.6%"></span></span><span class="val">8.59</span></span></td><td class="n">$2,147</td></tr>
+        <tr><td class="name">Sailun Atrezzo 4S</td><td class="n">$904</td><td class="n">45,000</td><td class="n">2.01</td><td class="n">6.65</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:87.3%"></span></span><span class="val">8.66</span></span></td><td class="n">$2,164</td></tr>
+        <tr><td class="name">Hankook Dynapro HP2</td><td class="n">$1,088</td><td class="n">48,750</td><td class="n">2.23</td><td class="n">6.46</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:87.6%"></span></span><span class="val">8.69</span></span></td><td class="n">$2,172</td></tr>
+        <tr><td class="name">Kumho Crugen HP71 / HP71 EV</td><td class="n">$1,177</td><td class="n">48,750</td><td class="n">2.42</td><td class="n">6.30</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:87.9%"></span></span><span class="val">8.72</span></span></td><td class="n">$2,179</td></tr>
+        <tr><td class="name">Continental SecureContact AW</td><td class="n">$1,062</td><td class="n">45,000</td><td class="n">2.36</td><td class="n">6.52</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:89.5%"></span></span><span class="val">8.88</span></span></td><td class="n">$2,220</td></tr>
+        <tr><td class="name">Kumho Crugen Premium KL33</td><td class="n">$1,095</td><td class="n">45,000</td><td class="n">2.43</td><td class="n">6.46</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:89.6%"></span></span><span class="val">8.89</span></span></td><td class="n">$2,223</td></tr>
+        <tr><td class="name">Toyo Open Country Q/T</td><td class="n">$1,201</td><td class="n">48,750</td><td class="n">2.46</td><td class="n">6.46</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:89.9%"></span></span><span class="val">8.92</span></span></td><td class="n">$2,230</td></tr>
+        <tr><td class="name">General AltiMAX 365AW</td><td class="n">$1,039</td><td class="n">45,000</td><td class="n">2.31</td><td class="n">6.65</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:90.3%"></span></span><span class="val">8.96</span></span></td><td class="n">$2,239</td></tr>
+        <tr><td class="name">Michelin Primacy A/S <span class="oe">OE</span></td><td class="n">$1,110</td><td class="n">41,250</td><td class="n">2.69</td><td class="n">6.27</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:90.3%"></span></span><span class="val">8.96</span></span></td><td class="n">$2,240</td></tr>
+        <tr><td class="name">Vredestein Quatrac Pro+</td><td class="n">$1,063</td><td class="n">41,250</td><td class="n">2.58</td><td class="n">6.65</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:92.9%"></span></span><span class="val">9.22</span></span></td><td class="n">$2,306</td></tr>
+        <tr><td class="name">Goodyear Assurance WeatherReady 2</td><td class="n">$1,184</td><td class="n">45,000</td><td class="n">2.63</td><td class="n">6.65</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:93.5%"></span></span><span class="val">9.28</span></span></td><td class="n">$2,319</td></tr>
+        <tr><td class="name">Hankook iON evo AS SUV</td><td class="n">$1,120</td><td class="n">37,500</td><td class="n">2.99</td><td class="n">6.33</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:94.0%"></span></span><span class="val">9.32</span></span></td><td class="n">$2,330</td></tr>
+        <tr><td class="name">Michelin CrossClimate2</td><td class="n">$1,230</td><td class="n">45,000</td><td class="n">2.73</td><td class="n">6.65</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:94.6%"></span></span><span class="val">9.38</span></span></td><td class="n">$2,345</td></tr>
+        <tr><td class="name">Continental ExtremeContact DWS06+</td><td class="n">$1,050</td><td class="n">37,500</td><td class="n">2.80</td><td class="n">6.83</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:97.1%"></span></span><span class="val">9.63</span></span></td><td class="n">$2,408</td></tr>
+        <tr><td class="name">Goodyear ElectricDrive 2</td><td class="n">$1,212</td><td class="n">33,750</td><td class="n">3.59</td><td class="n">6.33</td><td class="barcell"><span class="bar"><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">9.92</span></span></td><td class="n">$2,481</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The two Milestars win on arithmetic alone, and that arithmetic is real — but the model prices only rubber and electrons. It does not price wet braking distance, and the value tier is where that gets spent. Read the top of this table as "what you'd pay," not "what you should buy."</p>
+</section>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">Method</span>
+    <h2>How the cost-per-mile figure is built</h2>
+  </div>
+  <div class="method">
+    <div class="formula">tire ¢/mi   =  (4 × price − rebate + $140 install) ÷ (warranty miles × 0.75)<br>energy ¢/mi =  0.34 kWh/mi × $0.1844/kWh × (1 + rolling-resistance penalty)<br>total ¢/mi  =  tire + energy</div>
+    <ul>
+      <li><strong>0.34 kWh/mi</strong> is the EPA combined figure for the 2022 Ioniq 5 AWD Long Range — 98 MPGe combined, 110 city / 87 highway, 256 miles of range.</li>
+      <li><strong>$0.1844/kWh</strong> is the US average residential electricity price for May 2026, the most recent EIA month. If you charge on a cheap overnight rate the energy column shrinks proportionally and the tire column dominates even more. If you rely on DC fast charging it grows two- to threefold and the efficiency ranking starts to matter.</li>
+      <li><strong>×0.75 on warranty miles</strong> is the EV correction. Manufacturers set warranties against combustion-car wear; battery weight and instant torque cost roughly 20% of tread life, and the AWD Ioniq 5 is a 4,600-pound car with 446 lb-ft. Warranty mileage is a marketing figure with a prorated claims process behind it, not a prediction.</li>
+      <li><strong>$140 install</strong> covers mounting, balancing, valve service and disposal for four. Costco and Discount Tire run closer to $100; an independent shop with road-hazard coverage runs closer to $200. Sales tax is excluded because it varies by state.</li>
+      <li><strong>Rolling-resistance penalties are estimates.</strong> No US manufacturer publishes a rolling-resistance coefficient for a replacement tire — there is no required label the way there is in the EU. The percentages come from Michelin's published 5–7% range claim for CrossClimate2 versus an OE Primacy, from measured coefficients in the 2025 AutoBild/Tyre Reviews EV tests, and from category behavior. Treat them as ±2 points, which is well inside the noise of how you drive.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <span class="eyebrow">Before you buy</span>
+    <h2>Things that will cost you money if you skip them</h2>
+  </div>
+  <div class="stack">
+    <details>
+      <summary>Buy all four, not two</summary>
+      <div class="body">The Ioniq 5's AWD system won't tolerate more than 2/32" of tread depth difference between axles. On a car with 20,000+ miles on the originals, a pair of new tires puts you outside that immediately. If you genuinely must do two, they go on the rear regardless of which axle wore first.</div>
+    </details>
+    <details>
+      <summary>Decide about acoustic foam deliberately</summary>
+      <div class="body">Michelin calls it Acoustic, Goodyear calls it SoundComfort, Continental calls it ContiSilent, Hankook builds it into the iON line. It's genuinely quieter in a car with no engine noise to mask road roar. The cost: many shops won't plug-and-patch a foam-lined tire, and the Ioniq 5's sealant-based Tire Mobility Kit soaks into the foam, which usually turns a repairable puncture into a replacement. If you drive somewhere with debris, foam-free may be the cheaper long-run choice.</div>
+    </details>
+    <details>
+      <summary>Check whether the rebate survives the discount</summary>
+      <div class="body">Most manufacturer rebates void if the set was sold under a "buy three get one," "fourth tire for $1," or "25% off a set" structure. A flat retailer discount like Discount Tire's $50 instant savings normally stacks; a percentage-off promotion often doesn't. Ask before the invoice is written, not after.</div>
+    </details>
+    <details>
+      <summary>Consider waiting two weeks if you're not urgent</summary>
+      <div class="body">Continental's $110, Goodyear's $80, Bridgestone's $80 and Vredestein's $100 all expire 31 August. Pirelli and Toyo — both strong options here with nothing running — have historically opened fall windows in September. If your tread is legal and it's not raining, the calendar is worth about $100 to you.</div>
+    </details>
+    <details>
+      <summary>Don't pay for new TPMS sensors</summary>
+      <div class="body">The 433 MHz sensors live in the valve stem assembly and stay in the wheel through a tire change. A valve seal inspection is legitimate and cheap. A line item for four new sensors on a routine replacement is not.</div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Scope and confidence.</strong> Prices are snapshots and move weekly. Tire Rack figures were surveyed in June 2026; SimpleTire, tires-easy and Performance Plus figures are current as of 9 August 2026. Rebate terms were read from manufacturer promotion pages and rebate forms dated for the July–September 2026 windows. Every price should be re-checked against your own zip code before you buy — regional availability in 235/55R19 varies more than it does in common sizes. Spec fields marked "—" are not published by the manufacturer for this size.</p>
+  <div class="srcs">
+    <span>Sources:</span>
+    <a href="https://rimlist.com/guides/hyundai/ioniq-5/gen-1/tires-19">rimlist Ioniq 5 19" guide</a>
+    <a href="https://simpletire.com/tire-sizes/235-55r19">SimpleTire 235/55R19</a>
+    <a href="https://tiresize.com/tires/Hyundai/Ioniq-5/2022/SEL/">TireSize.com</a>
+    <a href="https://continentaltire.com/promotion">Continental promotion</a>
+    <a href="https://www.goodyear.com/en-us/offers/tire-rebate">Goodyear rebates</a>
+    <a href="https://www.hankooktire.com/us/en/promotion/promotion-detail.221.html">Hankook Full Swing</a>
+    <a href="https://tires.bridgestone.com/en-us/special-offers/automotive/summer-2026">Bridgestone summer 2026</a>
+    <a href="https://www.michelinman.com/deals-promotions-and-rebates">Michelin promotions</a>
+    <a href="https://fueleconomy.gov/feg/noframes/44922.shtml">EPA fueleconomy.gov</a>
+    <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=table_5_03">EIA electricity prices</a>
+    <a href="https://www.tyrereviews.com/Tyre-Tests/2025-EV-Tyre-Test.htm">2025 EV tyre test</a>
+    <a href="https://info.ornl.gov/sites/publications/Files/Pub212813.pdf">ORNL EV range/tire study</a>
+  </div>
+</footer>
+
+</div>
